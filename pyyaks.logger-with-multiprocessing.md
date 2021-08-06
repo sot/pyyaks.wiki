@@ -2,7 +2,7 @@ For the python logging fans 🙄... another case for always using the _spawn_ st
 
 In the script below, I call a function with `multiprocessing.Pool`. I log some messages within that function to a logger named 'logger'. This logger is initialized in the parent process using `pyyaks.logger`. I would normally expect one of two:
 - the logger in the process is initialized like in the parent process. In principle, this should be the case if the start method is _fork_ (the default in Linux).
-- the logger in the child process is not initialized. This is the behavior if the start methd is _spawn_
+- the logger in the child process is not initialized. This is the behavior if the start method is _spawn_
 
 In any case, on Linux using _fork_, I get something inconsistent.
 
@@ -28,7 +28,7 @@ def main():
 if __name__ == '__main__':
     main()
 ```
-This is the output from the script:
+This is the output from the script (this is OK):
 ```
 Starting
 ```
